@@ -22,6 +22,7 @@ type TextTypeProps = {
   showCursor?: boolean;
   hideCursorWhileTyping?: boolean;
   cursorCharacter?: string;
+  cursorClassName?: string;
   cursorBlinkDuration?: number;
   textColors?: string[];
   variableSpeed?: { min: number; max: number };
@@ -105,6 +106,7 @@ const TextType = ({
 
     let timeout: ReturnType<typeof setTimeout>;
     const currentText = textArray[currentTextIndex];
+    if (!currentText) return;
     const processedText = reverseMode ? currentText.split("").reverse().join("") : currentText;
 
     const executeTypingAnimation = () => {
