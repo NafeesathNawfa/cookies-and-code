@@ -7,15 +7,9 @@ export const Route = createFileRoute("/signin")({
   head: () => ({
     meta: [
       { title: "Sign in — SECOND LIFE" },
-      {
-        name: "description",
-        content: "Sign in to SECOND LIFE, the campus circular electronics community.",
-      },
+      { name: "description", content: "Sign in to SECOND LIFE, the campus circular electronics community." },
       { property: "og:title", content: "Sign in — SECOND LIFE" },
-      {
-        property: "og:description",
-        content: "Sign in to SECOND LIFE, the campus circular electronics community.",
-      },
+      { property: "og:description", content: "Sign in to SECOND LIFE, the campus circular electronics community." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -52,12 +46,9 @@ function LoginPage() {
               cursorClassName="text-secondary"
             />
           </h1>
-          <p className="mt-4 font-semibold text-primary-foreground">
-            From a drawer of parts to a finished build.
-          </p>
+          <p className="mt-4 font-semibold text-primary-foreground">From a drawer of parts to a finished build.</p>
           <p className="mt-2 max-w-md text-sm text-secondary">
-            Turn the components sitting in your drawer into real projects — and trade the missing
-            parts with students on your campus.
+            Turn the components sitting in your drawer into real projects — and trade the missing parts with students on your campus.
           </p>
         </div>
         <HeroTimeline />
@@ -69,37 +60,15 @@ function LoginPage() {
             <p className="mt-1 text-sm text-muted-foreground">Sign in with your campus email.</p>
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="email" className="text-sm font-medium">
-              Campus email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={input}
-            />
+            <label htmlFor="email" className="text-sm font-medium">Campus email</label>
+            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="password" className="text-sm font-medium">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={input}
-            />
+            <label htmlFor="password" className="text-sm font-medium">Password</label>
+            <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
           </div>
-          <button type="submit" className={`${btn.primary} w-full`}>
-            Sign in as Janani
-          </button>
-          <p className="text-center text-xs text-muted-foreground">
-            Demo prototype — any credentials work.
-          </p>
+          <button type="submit" className={`${btn.primary} w-full`}>Sign in as Janani</button>
+          <p className="text-center text-xs text-muted-foreground">Demo prototype — any credentials work.</p>
         </form>
       </section>
     </div>
@@ -114,23 +83,16 @@ function HeroTimeline() {
       {heroSteps.map((step, i) => (
         <li key={step} className="relative flex items-center gap-4">
           {i < heroSteps.length - 1 && (
-            <span
-              aria-hidden
-              className="absolute left-[0.95rem] top-8 h-5 w-px bg-primary-foreground/25"
-            />
+            <span aria-hidden className="absolute left-[0.95rem] top-8 h-5 w-px bg-primary-foreground/25" />
           )}
           <span
             className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border text-xs font-bold ${
-              i === 0
-                ? "border-secondary bg-secondary text-foreground"
-                : "border-secondary/40 text-secondary"
+              i === 0 ? "border-secondary bg-secondary text-foreground" : "border-secondary/40 text-secondary"
             }`}
           >
             {`0${i + 1}`}
           </span>
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">
-            {step}
-          </span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">{step}</span>
         </li>
       ))}
     </ol>
