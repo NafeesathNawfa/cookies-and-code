@@ -78,21 +78,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Cookies & Code — E-Waste Reuse" },
+      { name: "description", content: "Give electronics a second life: browse, trade and reuse e-waste." },
+      { property: "og:title", content: "Cookies & Code — E-Waste Reuse" },
+      { property: "og:description", content: "Give electronics a second life: browse, trade and reuse e-waste." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -115,13 +116,45 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function Header() {
+  const linkClass =
+    "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
+  const activeClass = "bg-accent text-foreground";
+
+  return (
+    <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+        <Link to="/" className="text-base font-bold tracking-tight text-foreground">
+          Cookies <span className="text-muted-foreground">&</span> Code
+        </Link>
+        <nav className="flex items-center gap-1">
+          <Link to="/browse" className={linkClass} activeProps={{ className: `${linkClass} ${activeClass}` }}>
+            Browse
+          </Link>
+          <Link to="/marketplace" className={linkClass} activeProps={{ className: `${linkClass} ${activeClass}` }}>
+            Marketplace
+          </Link>
+          <Link to="/inventory" className={linkClass} activeProps={{ className: `${linkClass} ${activeClass}` }}>
+            My Inventory
+          </Link>
+          <Link to="/projects" className={linkClass} activeProps={{ className: `${linkClass} ${activeClass}` }}>
+            Projects
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Header />
+      <main className="mx-auto max-w-5xl px-4 py-8">
+        <Outlet />
+      </main>
     </QueryClientProvider>
   );
 }
