@@ -118,7 +118,7 @@ const TextType = ({
           }
 
           if (onSentenceComplete) {
-            onSentenceComplete(textArray[currentTextIndex], currentTextIndex);
+            onSentenceComplete(textArray[currentTextIndex] ?? "", currentTextIndex);
           }
 
           setCurrentTextIndex((prev) => (prev + 1) % textArray.length);
