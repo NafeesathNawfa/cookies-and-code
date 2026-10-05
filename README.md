@@ -1,9 +1,4 @@
-# EcoBrowse Foundation
-
-Create only the foundation for an e-waste reuse web app: React, Inter font, palette #1E2A1F #3A4F3C #6C8C6A #B7D3AE #EEF5E9. Pages: login, browse categories, marketplace, my inventory, projects. Use placeholder data and no extra features.
-The name of the new repo on Github where you will create this must be "cookies-and-code"
-
-This project was built with [Lovable](https://lovable.dev).
+# Spacecraft
 
 ## Build with Lovable
 
