@@ -200,7 +200,7 @@ function MobileTop() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isLogin = pathname === "/";
+  const isBare = pathname === "/" || pathname === "/signin";
 
   return (
     <QueryClientProvider client={queryClient}>
