@@ -219,6 +219,7 @@ function RootComponent() {
             <BottomNav />
           </div>
         )}
+        <Toaster />
       </StoreProvider>
     </QueryClientProvider>
   );
