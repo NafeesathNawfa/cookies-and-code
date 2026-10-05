@@ -1,0 +1,39 @@
+/* Entrance polish for the 404 page. Kept in CSS (not JS) so the page renders
+   and stays fully readable if hydration fails, and so reduced-motion is a single
+   media query rather than a runtime check. */
+
+.not-found-photo {
+  animation: not-found-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.not-found-badge {
+  animation: not-found-spin 22s linear infinite;
+}
+
+@keyframes not-found-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes not-found-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-photo,
+  .not-found-badge {
+    animation: none;
+  }
+
+  .not-found-photo {
+    opacity: 1;
+  }
+}

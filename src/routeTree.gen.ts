@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IdeasRouteImport } from './routes/ideas'
@@ -17,12 +18,18 @@ import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SigninRouteImport } from './routes/signin'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrowseRoute = BrowseRouteImport.update({
@@ -60,6 +67,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -73,6 +85,7 @@ const ProjectsIdRoute = ProjectsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/browse': typeof BrowseRoute
   '/dashboard': typeof DashboardRoute
   '/ideas': typeof IdeasRoute
@@ -80,23 +93,27 @@ export interface FileRoutesByFullPath {
   '/inventory': typeof InventoryRoute
   '/marketplace': typeof MarketplaceRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/signin': typeof SigninRoute
   '/projects/$id': typeof ProjectsIdRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/browse': typeof BrowseRoute
   '/dashboard': typeof DashboardRoute
   '/ideas': typeof IdeasRoute
   '/impact': typeof ImpactRoute
   '/inventory': typeof InventoryRoute
   '/marketplace': typeof MarketplaceRoute
+  '/signin': typeof SigninRoute
   '/projects/$id': typeof ProjectsIdRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/browse': typeof BrowseRoute
   '/dashboard': typeof DashboardRoute
   '/ideas': typeof IdeasRoute
@@ -104,6 +121,7 @@ export interface FileRoutesById {
   '/inventory': typeof InventoryRoute
   '/marketplace': typeof MarketplaceRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/signin': typeof SigninRoute
   '/projects/$id': typeof ProjectsIdRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -111,6 +129,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/browse'
     | '/dashboard'
     | '/ideas'
@@ -118,22 +137,26 @@ export interface FileRouteTypes {
     | '/inventory'
     | '/marketplace'
     | '/projects'
+    | '/signin'
     | '/projects/$id'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/browse'
     | '/dashboard'
     | '/ideas'
     | '/impact'
     | '/inventory'
     | '/marketplace'
+    | '/signin'
     | '/projects/$id'
     | '/projects'
   id:
     | '__root__'
     | '/'
+    | '/$'
     | '/browse'
     | '/dashboard'
     | '/ideas'
@@ -141,12 +164,14 @@ export interface FileRouteTypes {
     | '/inventory'
     | '/marketplace'
     | '/projects'
+    | '/signin'
     | '/projects/$id'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   BrowseRoute: typeof BrowseRoute
   DashboardRoute: typeof DashboardRoute
   IdeasRoute: typeof IdeasRoute
@@ -154,6 +179,7 @@ export interface RootRouteChildren {
   InventoryRoute: typeof InventoryRoute
   MarketplaceRoute: typeof MarketplaceRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  SigninRoute: typeof SigninRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -163,6 +189,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/browse': {
@@ -214,6 +247,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/': {
       id: '/projects/'
       path: '/'
@@ -247,6 +287,7 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   BrowseRoute: BrowseRoute,
   DashboardRoute: DashboardRoute,
   IdeasRoute: IdeasRoute,
@@ -254,6 +295,7 @@ const rootRouteChildren: RootRouteChildren = {
   InventoryRoute: InventoryRoute,
   MarketplaceRoute: MarketplaceRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  SigninRoute: SigninRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

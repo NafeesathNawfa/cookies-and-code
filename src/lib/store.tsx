@@ -52,22 +52,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setInventory((inv) =>
           inv.some((i) => i.name === part)
             ? inv
-            : [...inv, { id: `c${Date.now()}`, name: part, category: "Marketplace", condition: "Good", qty: 1, weightG: 20 }],
+            : [
+                ...inv,
+                {
+                  id: `c${Date.now()}`,
+                  name: part,
+                  category: "Marketplace",
+                  condition: "Good",
+                  qty: 1,
+                  weightG: 20,
+                },
+              ],
         );
         setRequested((r) => r.filter((p) => p !== part));
       },
       request: (part) => setRequested((r) => (r.includes(part) ? r : [...r, part])),
-      startProject: (id) => setProgress((p) => ({ ...p, [id]: { status: "in-progress", done: p[id]?.done ?? [] } })),
+      startProject: (id) =>
+        setProgress((p) => ({ ...p, [id]: { status: "in-progress", done: p[id]?.done ?? [] } })),
       toggleStep: (id, step) =>
         setProgress((p) => {
           const cur = p[id] ?? { status: "in-progress", done: [] };
-          const done = cur.done.includes(step) ? cur.done.filter((s) => s !== step) : [...cur.done, step];
-          return { ...p, [id]: { status: cur.status === "completed" ? "completed" : "in-progress", done } };
+          const done = cur.done.includes(step)
+            ? cur.done.filter((s) => s !== step)
+            : [...cur.done, step];
+          return {
+            ...p,
+            [id]: { status: cur.status === "completed" ? "completed" : "in-progress", done },
+          };
         }),
       completeProject: (id) =>
         setProgress((p) => {
           const proj = projects.find((x) => x.id === id);
-          return { ...p, [id]: { status: "completed", done: proj ? proj.steps.map((_, i) => i) : [] } };
+          return {
+            ...p,
+            [id]: { status: "completed", done: proj ? proj.steps.map((_, i) => i) : [] },
+          };
         }),
       generateIdea: () => {
         const base = ideaPool[ideaIdx % ideaPool.length]!;

@@ -44,12 +44,34 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// TanStack Start renders the catch-all `$.tsx` route like any other route, so an
+// unknown URL comes back as a soft 200. The router exposes no status hook (only
+// redirect() carries a statusCode), so re-stamp it here. Mirrors the body-sniffing
+// above: buffer the HTML, look for the marker the 404 page renders, and re-emit
+// with a real 404. Scoped to 200 + text/html so assets and errors are untouched.
+const NOT_FOUND_MARKER = "data-not-found";
+
+async function normalizeNotFoundStatus(response: Response): Promise<Response> {
+  if (response.status !== 200) return response;
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) return response;
+
+  const body = await response.clone().text();
+  if (!body.includes(NOT_FOUND_MARKER)) return response;
+
+  const headers = new Headers(response.headers);
+  headers.delete("content-encoding");
+  headers.delete("content-length");
+  return new Response(body, { status: 404, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return await normalizeNotFoundStatus(normalized);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

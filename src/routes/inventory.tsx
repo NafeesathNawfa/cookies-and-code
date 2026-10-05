@@ -10,9 +10,15 @@ export const Route = createFileRoute("/inventory")({
   head: () => ({
     meta: [
       { title: "My Components — SECOND LIFE" },
-      { name: "description", content: "The unused electronic components in your drawer, ready for reuse." },
+      {
+        name: "description",
+        content: "The unused electronic components in your drawer, ready for reuse.",
+      },
       { property: "og:title", content: "My Components — SECOND LIFE" },
-      { property: "og:description", content: "The unused electronic components in your drawer, ready for reuse." },
+      {
+        property: "og:description",
+        content: "The unused electronic components in your drawer, ready for reuse.",
+      },
     ],
   }),
   component: InventoryPage,
@@ -25,14 +31,19 @@ function InventoryPage() {
   const { inventory, projects, removeComponent } = useStore();
   const [open, setOpen] = useState(false);
 
-  const usedIn = (name: string) => projects.filter((p) => p.required.includes(name) && feasibility(p, inventory).score > 0).length;
+  const usedIn = (name: string) =>
+    projects.filter((p) => p.required.includes(name) && feasibility(p, inventory).score > 0).length;
 
   return (
     <div>
       <PageHeader
         title="My components"
         sub="Everything here counts toward your project matches."
-        action={<button className={btn.primary} onClick={() => setOpen(true)}><IconPlus /> Add component</button>}
+        action={
+          <button className={btn.primary} onClick={() => setOpen(true)}>
+            <IconPlus /> Add component
+          </button>
+        }
       />
       {inventory.length === 0 ? (
         <Empty title="Your drawer is empty">Add an unused part to start finding projects.</Empty>
@@ -47,7 +58,10 @@ function InventoryPage() {
                 </div>
                 <button
                   aria-label={`Remove ${c.name}`}
-                  onClick={() => { removeComponent(c.id); toast(`${c.name} removed`); }}
+                  onClick={() => {
+                    removeComponent(c.id);
+                    toast(`${c.name} removed`);
+                  }}
                   className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <IconX />
@@ -57,7 +71,10 @@ function InventoryPage() {
                 <Tag>{c.condition}</Tag>
                 <Tag tone="outline">Qty {c.qty}</Tag>
               </div>
-              <Link to="/projects" className="mt-4 text-sm font-semibold text-primary hover:underline">
+              <Link
+                to="/projects"
+                className="mt-4 text-sm font-semibold text-primary hover:underline"
+              >
                 Used in {usedIn(c.name)} project{usedIn(c.name) === 1 ? "" : "s"} →
               </Link>
             </Card>
@@ -86,7 +103,10 @@ function AddModal({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-foreground/50 p-0 sm:items-center sm:p-4" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-30 flex items-end justify-center bg-foreground/50 p-0 sm:items-center sm:p-4"
+      onClick={onClose}
+    >
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
@@ -96,35 +116,88 @@ function AddModal({ onClose }: { onClose: () => void }) {
         className="max-h-[90vh] w-full space-y-4 overflow-y-auto rounded-t-xl bg-card p-6 sm:max-w-md sm:rounded-lg"
       >
         <div className="flex items-center justify-between">
-          <h2 id="add-title" className="text-lg font-semibold">Add a component</h2>
-          <button type="button" aria-label="Close" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-md hover:bg-muted"><IconX /></button>
+          <h2 id="add-title" className="text-lg font-semibold">
+            Add a component
+          </h2>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="grid h-9 w-9 place-items-center rounded-md hover:bg-muted"
+          >
+            <IconX />
+          </button>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="cname" className="text-sm font-medium">Component name</label>
-          <input id="cname" autoFocus value={name} onChange={(e) => { setName(e.target.value); setError(""); }} placeholder="e.g. L298N Motor Driver" className={field} aria-invalid={!!error} />
+          <label htmlFor="cname" className="text-sm font-medium">
+            Component name
+          </label>
+          <input
+            id="cname"
+            autoFocus
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError("");
+            }}
+            placeholder="e.g. L298N Motor Driver"
+            className={field}
+            aria-invalid={!!error}
+          />
           {error && <p className="text-sm text-destructive">{error}</p>}
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <label htmlFor="ccat" className="text-sm font-medium">Category</label>
-            <select id="ccat" value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
-              {componentCategories.map((c) => <option key={c}>{c}</option>)}
+            <label htmlFor="ccat" className="text-sm font-medium">
+              Category
+            </label>
+            <select
+              id="ccat"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className={field}
+            >
+              {componentCategories.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
             </select>
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="ccond" className="text-sm font-medium">Condition</label>
-            <select id="ccond" value={condition} onChange={(e) => setCondition(e.target.value as Component["condition"])} className={field}>
-              <option>Like new</option><option>Good</option><option>Used</option>
+            <label htmlFor="ccond" className="text-sm font-medium">
+              Condition
+            </label>
+            <select
+              id="ccond"
+              value={condition}
+              onChange={(e) => setCondition(e.target.value as Component["condition"])}
+              className={field}
+            >
+              <option>Like new</option>
+              <option>Good</option>
+              <option>Used</option>
             </select>
           </div>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="cqty" className="text-sm font-medium">Quantity</label>
-          <input id="cqty" type="number" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value)))} className={field} />
+          <label htmlFor="cqty" className="text-sm font-medium">
+            Quantity
+          </label>
+          <input
+            id="cqty"
+            type="number"
+            min={1}
+            value={qty}
+            onChange={(e) => setQty(Math.max(1, Number(e.target.value)))}
+            className={field}
+          />
         </div>
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${btn.secondary} flex-1`}>Cancel</button>
-          <button type="submit" className={`${btn.primary} flex-1`}>Add to drawer</button>
+          <button type="button" onClick={onClose} className={`${btn.secondary} flex-1`}>
+            Cancel
+          </button>
+          <button type="submit" className={`${btn.primary} flex-1`}>
+            Add to drawer
+          </button>
         </div>
       </form>
     </div>

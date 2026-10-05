@@ -37,20 +37,21 @@
 
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-dot: "DotGothic16", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
   --radius: 0.625rem;
   /* Palette: #1E2A1F #3A4F3C #6C8C6A #B7D3AE #EEF5E9 */
-  --background: oklch(0.963 0.02 131.5);      /* #EEF5E9 */
-  --foreground: oklch(0.247 0.031 143.6);     /* #1E2A1F */
+  --background: oklch(0.963 0.02 131.5); /* #EEF5E9 */
+  --foreground: oklch(0.247 0.031 143.6); /* #1E2A1F */
   --card: oklch(0.985 0.012 131.5);
   --card-foreground: oklch(0.247 0.031 143.6);
   --popover: oklch(0.985 0.012 131.5);
   --popover-foreground: oklch(0.247 0.031 143.6);
-  --primary: oklch(0.405 0.047 143.3);        /* #3A4F3C */
+  --primary: oklch(0.405 0.047 143.3); /* #3A4F3C */
   --primary-foreground: oklch(0.963 0.02 131.5);
-  --secondary: oklch(0.865 0.064 130.2);      /* #B7D3AE */
+  --secondary: oklch(0.865 0.064 130.2); /* #B7D3AE */
   --secondary-foreground: oklch(0.247 0.031 143.6);
   --muted: oklch(0.925 0.035 131);
   --muted-foreground: oklch(0.585 0.062 137.5); /* #6C8C6A */

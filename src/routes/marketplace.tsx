@@ -20,7 +20,8 @@ export const Route = createFileRoute("/marketplace")({
   component: MarketplacePage,
 });
 
-const field = "min-h-11 w-full rounded-md border border-input bg-card px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/40";
+const field =
+  "min-h-11 w-full rounded-md border border-input bg-card px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/40";
 
 function MarketplacePage() {
   const { part } = Route.useSearch();
@@ -38,26 +39,50 @@ function MarketplacePage() {
 
   return (
     <div>
-      <PageHeader title="Student marketplace" sub="Pick up parts from people on campus — many are free." />
+      <PageHeader
+        title="Student marketplace"
+        sub="Pick up parts from people on campus — many are free."
+      />
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label htmlFor="q" className="sr-only">Search parts</label>
+        <label htmlFor="q" className="sr-only">
+          Search parts
+        </label>
         <input
           id="q"
           value={part ?? q}
-          onChange={(e) => { setQ(e.target.value); if (part) navigate({ search: {} }); }}
+          onChange={(e) => {
+            setQ(e.target.value);
+            if (part) navigate({ search: {} });
+          }}
           placeholder="Search parts, e.g. motor driver"
           className={`${field} sm:max-w-sm`}
         />
         <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" checked={onlyNeeded} onChange={(e) => setOnlyNeeded(e.target.checked)} className="h-4 w-4 accent-[var(--primary)]" />
+          <input
+            type="checkbox"
+            checked={onlyNeeded}
+            onChange={(e) => setOnlyNeeded(e.target.checked)}
+            className="h-4 w-4 accent-[var(--primary)]"
+          />
           Only parts my projects need
         </label>
       </div>
-      {part && <p className="mb-4 text-sm text-muted-foreground">Showing listings for <strong className="text-foreground">{part}</strong>, a part missing from one of your projects.</p>}
+      {part && (
+        <p className="mb-4 text-sm text-muted-foreground">
+          Showing listings for <strong className="text-foreground">{part}</strong>, a part missing
+          from one of your projects.
+        </p>
+      )}
 
       {rows.length === 0 ? (
         <Empty title="No one is offering that yet">
-          <button className={`${btn.primary} mt-3`} onClick={() => { request(part ?? q); toast.success("Request posted to campus"); }}>
+          <button
+            className={`${btn.primary} mt-3`}
+            onClick={() => {
+              request(part ?? q);
+              toast.success("Request posted to campus");
+            }}
+          >
             Request “{part ?? q}”
           </button>
         </Empty>
@@ -73,19 +98,29 @@ function MarketplacePage() {
                   <Tag tone="outline">{l.condition}</Tag>
                 </div>
                 <h2 className="mt-3 font-semibold">{l.part}</h2>
-                <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground"><IconPin width={16} height={16} /> {l.location} · {l.seller}</p>
-                <p className="mt-3 flex-1 text-xl font-bold">{l.price === 0 ? "Free" : `₹${l.price}`}</p>
+                <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+                  <IconPin width={16} height={16} /> {l.location} · {l.seller}
+                </p>
+                <p className="mt-3 flex-1 text-xl font-bold">
+                  {l.price === 0 ? "Free" : `₹${l.price}`}
+                </p>
                 <div className="mt-4 flex gap-2">
                   <button
                     disabled={have}
-                    onClick={() => { acquire(l.part); toast.success(`${l.part} added to your drawer`); }}
+                    onClick={() => {
+                      acquire(l.part);
+                      toast.success(`${l.part} added to your drawer`);
+                    }}
                     className={`${btn.primary} flex-1`}
                   >
                     {have ? "In your drawer" : l.price === 0 ? "Claim" : "Get part"}
                   </button>
                   {!have && (
                     <button
-                      onClick={() => { request(l.part); toast(`Message sent to ${l.seller}`); }}
+                      onClick={() => {
+                        request(l.part);
+                        toast(`Message sent to ${l.seller}`);
+                      }}
                       disabled={isReq}
                       className={btn.secondary}
                     >

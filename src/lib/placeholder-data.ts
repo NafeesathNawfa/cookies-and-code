@@ -28,7 +28,11 @@ export type Listing = {
   location: string;
 };
 
-export const demoUser = { name: "Janani", campus: "Anna University, Chennai", year: "3rd year, ECE" };
+export const demoUser = {
+  name: "Janani",
+  campus: "Anna University, Chennai",
+  year: "3rd year, ECE",
+};
 
 export const categories = [
   { id: "micro", name: "Microcontrollers", description: "Arduino, ESP32, Raspberry Pi boards" },
@@ -42,9 +46,30 @@ export const categories = [
 export const componentCategories = categories.map((c) => c.name);
 
 export const starterInventory: Component[] = [
-  { id: "c1", name: "Arduino UNO", category: "Microcontrollers", condition: "Good", qty: 1, weightG: 25 },
-  { id: "c2", name: "Ultrasonic Sensor", category: "Sensors", condition: "Like new", qty: 1, weightG: 9 },
-  { id: "c3", name: "Servo Motor", category: "Motors & Actuators", condition: "Good", qty: 1, weightG: 12 },
+  {
+    id: "c1",
+    name: "Arduino UNO",
+    category: "Microcontrollers",
+    condition: "Good",
+    qty: 1,
+    weightG: 25,
+  },
+  {
+    id: "c2",
+    name: "Ultrasonic Sensor",
+    category: "Sensors",
+    condition: "Like new",
+    qty: 1,
+    weightG: 9,
+  },
+  {
+    id: "c3",
+    name: "Servo Motor",
+    category: "Motors & Actuators",
+    condition: "Good",
+    qty: 1,
+    weightG: 12,
+  },
   { id: "c4", name: "LED", category: "Lights & Sound", condition: "Like new", qty: 6, weightG: 1 },
   { id: "c5", name: "Buzzer", category: "Lights & Sound", condition: "Used", qty: 1, weightG: 3 },
 ];
@@ -57,7 +82,12 @@ export const projects: Project[] = [
     difficulty: "Beginner",
     hours: 3,
     required: ["Arduino UNO", "Ultrasonic Sensor", "Servo Motor"],
-    steps: ["Wire the ultrasonic sensor", "Mount the servo on the lid", "Upload the distance sketch", "Test and calibrate range"],
+    steps: [
+      "Wire the ultrasonic sensor",
+      "Mount the servo on the lid",
+      "Upload the distance sketch",
+      "Test and calibrate range",
+    ],
     kgDiverted: 0.4,
     co2Kg: 2.1,
   },
@@ -68,7 +98,12 @@ export const projects: Project[] = [
     difficulty: "Beginner",
     hours: 2,
     required: ["Arduino UNO", "Ultrasonic Sensor", "LED", "Buzzer"],
-    steps: ["Connect the sensor and buzzer", "Add three LEDs as distance bands", "Upload the alarm sketch", "Fit into an enclosure"],
+    steps: [
+      "Connect the sensor and buzzer",
+      "Add three LEDs as distance bands",
+      "Upload the alarm sketch",
+      "Fit into an enclosure",
+    ],
     kgDiverted: 0.3,
     co2Kg: 1.6,
   },
@@ -79,7 +114,13 @@ export const projects: Project[] = [
     difficulty: "Intermediate",
     hours: 6,
     required: ["Arduino UNO", "Ultrasonic Sensor", "Servo Motor", "L298N Motor Driver", "DC Motor"],
-    steps: ["Assemble the chassis", "Wire motors through the driver", "Mount the scanning servo", "Upload navigation code", "Tune turning logic"],
+    steps: [
+      "Assemble the chassis",
+      "Wire motors through the driver",
+      "Mount the scanning servo",
+      "Upload navigation code",
+      "Tune turning logic",
+    ],
     kgDiverted: 0.9,
     co2Kg: 4.8,
   },
@@ -90,7 +131,12 @@ export const projects: Project[] = [
     difficulty: "Beginner",
     hours: 2,
     required: ["Arduino UNO", "Soil Moisture Sensor", "Buzzer", "LED"],
-    steps: ["Insert moisture probe", "Wire buzzer and LED", "Set dryness threshold", "Place near the plant"],
+    steps: [
+      "Insert moisture probe",
+      "Wire buzzer and LED",
+      "Set dryness threshold",
+      "Place near the plant",
+    ],
     kgDiverted: 0.2,
     co2Kg: 1.1,
   },
@@ -108,14 +154,70 @@ export const projects: Project[] = [
 ];
 
 export const listings: Listing[] = [
-  { id: "l1", part: "L298N Motor Driver", seller: "Arjun K.", condition: "Tested working", price: 120, location: "EEE Block" },
-  { id: "l2", part: "DC Motor", seller: "Priya S.", condition: "Good (pair)", price: 80, location: "Hostel B" },
-  { id: "l3", part: "Soil Moisture Sensor", seller: "Rahul M.", condition: "Like new", price: 0, location: "Library steps" },
-  { id: "l4", part: "DHT11 Sensor", seller: "Sneha R.", condition: "Good", price: 60, location: "Robotics Club" },
-  { id: "l5", part: "16x2 LCD Display", seller: "Vikram T.", condition: "Minor scratches", price: 150, location: "ECE Lab 2" },
-  { id: "l6", part: "Breadboard", seller: "Meera J.", condition: "Used", price: 0, location: "Canteen" },
-  { id: "l7", part: "ESP32 Board", seller: "Karthik N.", condition: "Like new", price: 300, location: "Hostel A" },
-  { id: "l8", part: "DC Motor", seller: "Divya P.", condition: "Used", price: 40, location: "Mech Workshop" },
+  {
+    id: "l1",
+    part: "L298N Motor Driver",
+    seller: "Arjun K.",
+    condition: "Tested working",
+    price: 120,
+    location: "EEE Block",
+  },
+  {
+    id: "l2",
+    part: "DC Motor",
+    seller: "Priya S.",
+    condition: "Good (pair)",
+    price: 80,
+    location: "Hostel B",
+  },
+  {
+    id: "l3",
+    part: "Soil Moisture Sensor",
+    seller: "Rahul M.",
+    condition: "Like new",
+    price: 0,
+    location: "Library steps",
+  },
+  {
+    id: "l4",
+    part: "DHT11 Sensor",
+    seller: "Sneha R.",
+    condition: "Good",
+    price: 60,
+    location: "Robotics Club",
+  },
+  {
+    id: "l5",
+    part: "16x2 LCD Display",
+    seller: "Vikram T.",
+    condition: "Minor scratches",
+    price: 150,
+    location: "ECE Lab 2",
+  },
+  {
+    id: "l6",
+    part: "Breadboard",
+    seller: "Meera J.",
+    condition: "Used",
+    price: 0,
+    location: "Canteen",
+  },
+  {
+    id: "l7",
+    part: "ESP32 Board",
+    seller: "Karthik N.",
+    condition: "Like new",
+    price: 300,
+    location: "Hostel A",
+  },
+  {
+    id: "l8",
+    part: "DC Motor",
+    seller: "Divya P.",
+    condition: "Used",
+    price: 40,
+    location: "Mech Workshop",
+  },
 ];
 
 export const ideaPool: Omit<Project, "id">[] = [
@@ -125,7 +227,12 @@ export const ideaPool: Omit<Project, "id">[] = [
     difficulty: "Beginner",
     hours: 2,
     required: ["Arduino UNO", "Ultrasonic Sensor", "Buzzer", "LED"],
-    steps: ["Aim sensor at the drawer", "Wire buzzer and LED", "Set trigger distance", "Add an arm/disarm delay"],
+    steps: [
+      "Aim sensor at the drawer",
+      "Wire buzzer and LED",
+      "Set trigger distance",
+      "Add an arm/disarm delay",
+    ],
     kgDiverted: 0.3,
     co2Kg: 1.5,
   },
@@ -145,10 +252,22 @@ export const ideaPool: Omit<Project, "id">[] = [
     difficulty: "Beginner",
     hours: 2,
     required: ["Arduino UNO", "Ultrasonic Sensor", "LED", "Buzzer"],
-    steps: ["Random LED timer", "Detect hand wave", "Score with buzzer tones", "Show best time over serial"],
+    steps: [
+      "Random LED timer",
+      "Detect hand wave",
+      "Score with buzzer tones",
+      "Show best time over serial",
+    ],
     kgDiverted: 0.3,
     co2Kg: 1.4,
   },
 ];
 
-export const journey = ["E-Waste", "Project Match", "Missing Part", "Marketplace", "Completion", "Impact"];
+export const journey = [
+  "E-Waste",
+  "Project Match",
+  "Missing Part",
+  "Marketplace",
+  "Completion",
+  "Impact",
+];

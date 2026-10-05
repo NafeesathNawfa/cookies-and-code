@@ -9,9 +9,15 @@ export const Route = createFileRoute("/ideas")({
   head: () => ({
     meta: [
       { title: "AI Project Ideas — SECOND LIFE" },
-      { name: "description", content: "Generate project ideas from the components you already own." },
+      {
+        name: "description",
+        content: "Generate project ideas from the components you already own.",
+      },
       { property: "og:title", content: "AI Project Ideas — SECOND LIFE" },
-      { property: "og:description", content: "Generate project ideas from the components you already own." },
+      {
+        property: "og:description",
+        content: "Generate project ideas from the components you already own.",
+      },
     ],
   }),
   component: IdeasPage,
@@ -35,7 +41,11 @@ function IdeasPage() {
       <PageHeader title="AI project ideas" sub="Ideas built around the parts in your drawer." />
       <Card className="space-y-4">
         <p className="text-sm font-medium">Using your components</p>
-        <div className="flex flex-wrap gap-2">{inventory.map((c) => <Tag key={c.id}>{c.name}</Tag>)}</div>
+        <div className="flex flex-wrap gap-2">
+          {inventory.map((c) => (
+            <Tag key={c.id}>{c.name}</Tag>
+          ))}
+        </div>
         <button onClick={run} disabled={loading} className={btn.primary}>
           <IconSpark /> {loading ? "Thinking…" : "Generate an idea"}
         </button>
@@ -47,7 +57,9 @@ function IdeasPage() {
             <h2 className="mt-3 font-semibold">{p.name}</h2>
             <p className="mt-1 flex-1 text-sm text-muted-foreground">{p.summary}</p>
             <p className="mt-3 text-xs text-muted-foreground">Needs: {p.required.join(", ")}</p>
-            <Link to="/projects/$id" params={{ id: p.id }} className={`${btn.secondary} mt-4`}>Open project</Link>
+            <Link to="/projects/$id" params={{ id: p.id }} className={`${btn.secondary} mt-4`}>
+              Open project
+            </Link>
           </Card>
         ))}
       </div>

@@ -8,7 +8,10 @@ export const Route = createFileRoute("/impact")({
       { title: "Impact — SECOND LIFE" },
       { name: "description", content: "The e-waste and carbon you've saved by reusing parts." },
       { property: "og:title", content: "Impact — SECOND LIFE" },
-      { property: "og:description", content: "The e-waste and carbon you've saved by reusing parts." },
+      {
+        property: "og:description",
+        content: "The e-waste and carbon you've saved by reusing parts.",
+      },
     ],
   }),
   component: ImpactPage,
@@ -24,8 +27,13 @@ function ImpactPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Your impact" sub="Every number here comes from projects you've finished." />
-      <Card><Journey active={completed.length ? 5 : 0} /></Card>
+      <PageHeader
+        title="Your impact"
+        sub="Every number here comes from projects you've finished."
+      />
+      <Card>
+        <Journey active={completed.length ? 5 : 0} />
+      </Card>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Metric label="E-waste diverted" value={`${kg.toFixed(1)} kg`} />
         <Metric label="CO₂e avoided" value={`${co2.toFixed(1)} kg`} />
@@ -38,7 +46,11 @@ function ImpactPage() {
         {completed.length === 0 ? (
           <Empty title="No finished projects yet">
             Complete a build to see your impact grow.
-            <div className="mt-3"><Link to="/projects" className={btn.primary}>Find a project</Link></div>
+            <div className="mt-3">
+              <Link to="/projects" className={btn.primary}>
+                Find a project
+              </Link>
+            </div>
           </Empty>
         ) : (
           <div className="space-y-3">
@@ -48,7 +60,9 @@ function ImpactPage() {
                   <p className="font-semibold">{p.name}</p>
                   <p className="text-sm text-muted-foreground">{p.required.length} parts reused</p>
                 </div>
-                <p className="text-sm"><strong>{p.kgDiverted} kg</strong> · {p.co2Kg} kg CO₂e</p>
+                <p className="text-sm">
+                  <strong>{p.kgDiverted} kg</strong> · {p.co2Kg} kg CO₂e
+                </p>
               </Card>
             ))}
           </div>
@@ -58,7 +72,12 @@ function ImpactPage() {
       <section>
         <h2 className="mb-3 text-lg font-semibold">Badges</h2>
         <div className="flex flex-wrap gap-2">
-          {badges.map((b) => <Tag key={b.name} tone={b.earned ? "dark" : "outline"}>{b.earned ? "✓ " : ""}{b.name}</Tag>)}
+          {badges.map((b) => (
+            <Tag key={b.name} tone={b.earned ? "dark" : "outline"}>
+              {b.earned ? "✓ " : ""}
+              {b.name}
+            </Tag>
+          ))}
         </div>
       </section>
     </div>

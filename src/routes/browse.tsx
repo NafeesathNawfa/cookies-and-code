@@ -27,8 +27,15 @@ function BrowsePage() {
             <Card key={cat.id}>
               <h2 className="font-semibold">{cat.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{cat.description}</p>
-              <p className="mt-3 text-sm">You own <strong>{n}</strong></p>
-              <Link to="/marketplace" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">Find more on marketplace →</Link>
+              <p className="mt-3 text-sm">
+                You own <strong>{n}</strong>
+              </p>
+              <Link
+                to="/marketplace"
+                className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
+              >
+                Find more on marketplace →
+              </Link>
             </Card>
           );
         })}

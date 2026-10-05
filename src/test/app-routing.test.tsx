@@ -14,4 +14,18 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("keeps / as the landing page and moves sign in to /signin", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/").at(-1)?.routeId).toBe("/");
+    expect(router.matchRoutes("/signin").at(-1)?.routeId).toBe("/signin");
+  });
+
+  it("sends unknown URLs to the catch-all 404 route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/definitely-not-a-real-page").at(-1)?.routeId).toBe("/$");
+    expect(router.matchRoutes("/a/b/c/deep").at(-1)?.routeId).toBe("/$");
+  });
 });
