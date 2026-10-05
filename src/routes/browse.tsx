@@ -1,38 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { categories } from "../lib/placeholder-data";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Card, PageHeader } from "@/components/ui-kit";
+import { useStore } from "@/lib/store";
+import { categories } from "@/lib/placeholder-data";
 
 export const Route = createFileRoute("/browse")({
   head: () => ({
     meta: [
-      { title: "Browse Categories — Cookies & Code" },
-      { name: "description", content: "Browse categories of reusable electronics and e-waste." },
-      { property: "og:title", content: "Browse Categories — Cookies & Code" },
-      { property: "og:description", content: "Browse categories of reusable electronics and e-waste." },
+      { title: "Component Categories — SECOND LIFE" },
+      { name: "description", content: "Browse electronic component categories on campus." },
+      { property: "og:title", content: "Component Categories — SECOND LIFE" },
+      { property: "og:description", content: "Browse electronic component categories on campus." },
     ],
   }),
   component: BrowsePage,
 });
 
 function BrowsePage() {
+  const { inventory } = useStore();
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-foreground">Browse categories</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Find reusable electronics by category.
-      </p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((cat) => (
-          <div
-            key={cat.id}
-            className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-ring"
-          >
-            <h2 className="text-base font-semibold text-card-foreground">{cat.name}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{cat.description}</p>
-            <p className="mt-3 text-xs font-medium text-muted-foreground">
-              {cat.count} items available
-            </p>
-          </div>
-        ))}
+      <PageHeader title="Categories" sub="See what you own in each type of part." />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((cat) => {
+          const n = inventory.filter((i) => i.category === cat.name).length;
+          return (
+            <Card key={cat.id}>
+              <h2 className="font-semibold">{cat.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{cat.description}</p>
+              <p className="mt-3 text-sm">You own <strong>{n}</strong></p>
+              <Link to="/marketplace" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">Find more on marketplace →</Link>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );
