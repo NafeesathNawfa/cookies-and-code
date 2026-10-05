@@ -72,7 +72,7 @@ function InventoryPage() {
 function AddModal({ onClose }: { onClose: () => void }) {
   const { addComponent } = useStore();
   const [name, setName] = useState("");
-  const [category, setCategory] = useState(componentCategories[0]);
+  const [category, setCategory] = useState<string>(componentCategories[0] ?? "Sensors");
   const [condition, setCondition] = useState<Component["condition"]>("Good");
   const [qty, setQty] = useState(1);
   const [error, setError] = useState("");

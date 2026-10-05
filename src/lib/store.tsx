@@ -70,7 +70,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           return { ...p, [id]: { status: "completed", done: proj ? proj.steps.map((_, i) => i) : [] } };
         }),
       generateIdea: () => {
-        const base = ideaPool[ideaIdx % ideaPool.length];
+        const base = ideaPool[ideaIdx % ideaPool.length]!;
         const idea: Project = { ...base, id: `idea-${Date.now()}` };
         setIdeaIdx((i) => i + 1);
         setProjects((ps) => [...ps, idea]);
