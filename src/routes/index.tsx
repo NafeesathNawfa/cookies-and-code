@@ -1,76 +1,64 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { btn } from "@/components/ui-kit";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sign in — Cookies & Code" },
-      { name: "description", content: "Sign in to Cookies & Code, the e-waste reuse community." },
-      { property: "og:title", content: "Sign in — Cookies & Code" },
-      { property: "og:description", content: "Sign in to Cookies & Code, the e-waste reuse community." },
+      { title: "Sign in — SECOND LIFE" },
+      { name: "description", content: "Sign in to SECOND LIFE, the campus circular electronics community." },
+      { property: "og:title", content: "Sign in — SECOND LIFE" },
+      { property: "og:description", content: "Sign in to SECOND LIFE, the campus circular electronics community." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LoginPage,
 });
 
+const input =
+  "min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/40";
+
 function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("janani@campus.edu");
+  const [password, setPassword] = useState("demo1234");
 
-  const handleSubmit = (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
-    // Placeholder only — no real auth yet.
-    navigate({ to: "/browse" });
+    navigate({ to: "/dashboard" });
   };
 
   return (
-    <div className="flex min-h-[70vh] items-center justify-center">
-      <div className="w-full max-w-sm rounded-xl border border-border bg-card p-8 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight text-card-foreground">Welcome back</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Sign in to give electronics a second life.
-        </p>
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div className="space-y-1.5">
-            <label htmlFor="email" className="text-sm font-medium text-foreground">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
-            />
+    <div className="grid min-h-screen md:grid-cols-2">
+      <section className="flex flex-col justify-between bg-foreground p-8 text-primary-foreground md:p-12">
+        <p className="text-lg font-bold tracking-tight">SECOND LIFE</p>
+        <div className="my-12 md:my-0">
+          <h1 className="text-4xl font-bold leading-tight md:text-5xl">Reuse. Build.<br />Make an Impact.</h1>
+          <p className="mt-4 max-w-md text-secondary">
+            Turn the components sitting in your drawer into real projects — and trade the missing parts with students on your campus.
+          </p>
+        </div>
+        <p className="text-sm text-secondary">E-Waste → Project → Marketplace → Impact</p>
+      </section>
+      <section className="flex items-center justify-center p-6 md:p-12">
+        <form onSubmit={submit} className="w-full max-w-sm space-y-4">
+          <div>
+            <h2 className="text-2xl font-bold text-foreground">Welcome back</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Sign in with your campus email.</p>
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="password" className="text-sm font-medium text-foreground">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
-            />
+            <label htmlFor="email" className="text-sm font-medium">Campus email</label>
+            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
           </div>
-          <button
-            type="submit"
-            className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Sign in
-          </button>
+          <div className="space-y-1.5">
+            <label htmlFor="password" className="text-sm font-medium">Password</label>
+            <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
+          </div>
+          <button type="submit" className={`${btn.primary} w-full`}>Sign in as Janani</button>
+          <p className="text-center text-xs text-muted-foreground">Demo prototype — any credentials work.</p>
         </form>
-        <p className="mt-4 text-center text-xs text-muted-foreground">
-          Demo only — any credentials will do.
-        </p>
-      </div>
+      </section>
     </div>
   );
 }
