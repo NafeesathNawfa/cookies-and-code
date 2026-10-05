@@ -74,3 +74,27 @@ function LoginPage() {
     </div>
   );
 }
+
+const heroSteps = ["Unused Components", "Project Match", "Missing Part", "Marketplace", "Impact"];
+
+function HeroTimeline() {
+  return (
+    <ol className="space-y-4" aria-label="How the platform works">
+      {heroSteps.map((step, i) => (
+        <li key={step} className="relative flex items-center gap-4">
+          {i < heroSteps.length - 1 && (
+            <span aria-hidden className="absolute left-[0.95rem] top-8 h-5 w-px bg-primary-foreground/25" />
+          )}
+          <span
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border text-xs font-bold ${
+              i === 0 ? "border-secondary bg-secondary text-foreground" : "border-secondary/40 text-secondary"
+            }`}
+          >
+            {`0${i + 1}`}
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">{step}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
