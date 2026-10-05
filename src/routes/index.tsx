@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { btn } from "@/components/ui-kit";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,12 +35,23 @@ function LoginPage() {
       <section className="flex flex-col justify-between bg-foreground p-8 text-primary-foreground md:p-12">
         <p className="text-lg font-bold tracking-tight">SECOND LIFE</p>
         <div className="my-12 md:my-0">
-          <h1 className="text-4xl font-bold leading-tight md:text-5xl">Reuse. Build.<br />Make an Impact.</h1>
-          <p className="mt-4 max-w-md text-secondary">
+          <h1 className="min-h-[2.9em] text-4xl font-bold leading-tight md:text-5xl">
+            <TextType
+              text={["Reuse.", "Build.", "Make an Impact."]}
+              typingSpeed={75}
+              deletingSpeed={30}
+              pauseDuration={1500}
+              initialDelay={400}
+              cursorCharacter="|"
+              cursorClassName="text-secondary"
+            />
+          </h1>
+          <p className="mt-4 font-semibold text-primary-foreground">From a drawer of parts to a finished build.</p>
+          <p className="mt-2 max-w-md text-sm text-secondary">
             Turn the components sitting in your drawer into real projects — and trade the missing parts with students on your campus.
           </p>
         </div>
-        <p className="text-sm text-secondary">E-Waste → Project → Marketplace → Impact</p>
+        <HeroTimeline />
       </section>
       <section className="flex items-center justify-center p-6 md:p-12">
         <form onSubmit={submit} className="w-full max-w-sm space-y-4">
@@ -60,5 +72,29 @@ function LoginPage() {
         </form>
       </section>
     </div>
+  );
+}
+
+const heroSteps = ["Unused Components", "Project Match", "Missing Part", "Marketplace", "Impact"];
+
+function HeroTimeline() {
+  return (
+    <ol className="space-y-4" aria-label="How the platform works">
+      {heroSteps.map((step, i) => (
+        <li key={step} className="relative flex items-center gap-4">
+          {i < heroSteps.length - 1 && (
+            <span aria-hidden className="absolute left-[0.95rem] top-8 h-5 w-px bg-primary-foreground/25" />
+          )}
+          <span
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border text-xs font-bold ${
+              i === 0 ? "border-secondary bg-secondary text-foreground" : "border-secondary/40 text-secondary"
+            }`}
+          >
+            {`0${i + 1}`}
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">{step}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
