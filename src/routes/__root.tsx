@@ -205,7 +205,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <StoreProvider>
-        {isLogin ? (
+        {isBare ? (
           <Outlet />
         ) : (
           <div className="flex min-h-screen">
