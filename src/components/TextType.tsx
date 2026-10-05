@@ -105,7 +105,7 @@ const TextType = ({
     if (!isVisible) return;
 
     let timeout: ReturnType<typeof setTimeout>;
-    const currentText = textArray[currentTextIndex];
+    const currentText = textArray[currentTextIndex] ?? "";
     if (!currentText) return;
     const processedText = reverseMode ? currentText.split("").reverse().join("") : currentText;
 
