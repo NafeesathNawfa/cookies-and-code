@@ -35,12 +35,23 @@ function LoginPage() {
       <section className="flex flex-col justify-between bg-foreground p-8 text-primary-foreground md:p-12">
         <p className="text-lg font-bold tracking-tight">SECOND LIFE</p>
         <div className="my-12 md:my-0">
-          <h1 className="text-4xl font-bold leading-tight md:text-5xl">Reuse. Build.<br />Make an Impact.</h1>
-          <p className="mt-4 max-w-md text-secondary">
+          <h1 className="min-h-[2.9em] text-4xl font-bold leading-tight md:text-5xl">
+            <TextType
+              text={["Reuse.", "Build.", "Make an Impact."]}
+              typingSpeed={75}
+              deletingSpeed={30}
+              pauseDuration={1500}
+              initialDelay={400}
+              cursorCharacter="|"
+              cursorClassName="text-secondary"
+            />
+          </h1>
+          <p className="mt-4 font-semibold text-primary-foreground">From a drawer of parts to a finished build.</p>
+          <p className="mt-2 max-w-md text-sm text-secondary">
             Turn the components sitting in your drawer into real projects — and trade the missing parts with students on your campus.
           </p>
         </div>
-        <p className="text-sm text-secondary">E-Waste → Project → Marketplace → Impact</p>
+        <HeroTimeline />
       </section>
       <section className="flex items-center justify-center p-6 md:p-12">
         <form onSubmit={submit} className="w-full max-w-sm space-y-4">
