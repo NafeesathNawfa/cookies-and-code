@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { btn } from "@/components/ui-kit";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/")({
   head: () => ({
