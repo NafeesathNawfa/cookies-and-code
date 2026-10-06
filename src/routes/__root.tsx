@@ -10,6 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { FolderKanban, Home, LogIn, Sparkles, Store } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -18,16 +19,8 @@ import { demoUser } from "../lib/placeholder-data";
 import { Toaster } from "../components/ui/sonner";
 import { Dock, DockIcon, DockItem, DockLabel } from "../components/ui/dock";
 import { NotFoundPage } from "../components/not-found";
-import {
-  IconBuild,
-  IconChip,
-  IconGrid,
-  IconHome,
-  IconLeaf,
-  IconLoop,
-  IconMarket,
-  IconSpark,
-} from "../components/icons";
+import { IconLoop } from "../components/icons";
+import { useIsMobile } from "../hooks/use-mobile";
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
@@ -120,48 +113,36 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const nav = [
-  { to: "/dashboard", label: "Home", full: "Home", Icon: IconHome },
-  { to: "/inventory", label: "Components", full: "My Components", Icon: IconChip },
-  { to: "/projects", label: "Projects", full: "Projects", Icon: IconBuild },
-  { to: "/marketplace", label: "Market", full: "Marketplace", Icon: IconMarket },
-  { to: "/ideas", label: "AI Ideas", full: "AI Ideas", Icon: IconSpark },
-  { to: "/browse", label: "Categories", full: "Categories", Icon: IconGrid },
-  { to: "/impact", label: "Impact", full: "Impact", Icon: IconLeaf },
+const dockItems = [
+  { to: "/", label: "Home", Icon: Home },
+  { to: "/projects", label: "Projects", Icon: FolderKanban },
+  { to: "/marketplace", label: "Marketplace", Icon: Store },
+  { to: "/ideas", label: "AI Generator", Icon: Sparkles },
+  { to: "/signin", label: "Sign in", Icon: LogIn },
 ] as const;
 
-const tile =
-  "grid h-full w-full place-items-center rounded-xl border border-border/60 bg-secondary/70 text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const dockLink = "group rounded-full focus:outline-none";
 
-/** Primary persistent navigation. Magnifies on hover, tooltips carry the label. */
+/** Floating dock for every screen except sign in and the 404 page. */
 function DockNav() {
+  const isMobile = useIsMobile();
+  // The dock is shared by every route, so the smaller set is what phones get.
+  const sizes = isMobile ? { itemSize: 44, magnification: 72, panelHeight: 68 } : {};
+
   return (
-    <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center"
-      style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-    >
-      <div className="pointer-events-auto max-w-full">
-        <Dock>
-          {nav.map(({ to, label, full, Icon }) => (
-            <DockItem key={to}>
-              <DockIcon className="h-full">
-                <Link
-                  to={to}
-                  aria-label={full}
-                  activeOptions={{ exact: to === "/dashboard" }}
-                  activeProps={{
-                    className: `${tile} border-transparent bg-foreground text-secondary`,
-                  }}
-                  className={tile}
-                >
-                  <Icon className="h-1/2 w-1/2" />
-                </Link>
+    <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2">
+      <Dock {...sizes}>
+        {dockItems.map(({ to, label, Icon }) => (
+          <Link key={to} to={to} aria-label={label} className={dockLink}>
+            <DockItem>
+              <DockIcon className="aspect-square rounded-full bg-[#EDF5E8] group-hover:ring-2 group-hover:ring-[#C9DDC2] group-focus-visible:ring-2 group-focus-visible:ring-[#C9DDC2] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#1F2A22]">
+                <Icon className="h-1/2 w-1/2" />
               </DockIcon>
-              <DockLabel>{full}</DockLabel>
+              <DockLabel>{label}</DockLabel>
             </DockItem>
-          ))}
-        </Dock>
-      </div>
+          </Link>
+        ))}
+      </Dock>
     </div>
   );
 }
@@ -201,24 +182,36 @@ function TopBar() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // The marketing landing page and the sign-in page both bring their own chrome,
-  // so they skip the app shell and the dock.
-  const isStandalone = pathname === "/" || pathname === "/signin";
+  const routeId = useRouterState({
+    select: (s) => s.matches[s.matches.length - 1]?.routeId,
+  });
+  // The marketing landing page brings its own chrome, so it is the only screen
+  // without the app nav bar.
+  const isLanding = pathname === "/";
+  // The sign-in page is a full-bleed split screen, so it renders edge to edge
+  // under the nav bar instead of inside the padded app shell.
+  const isFullBleed = pathname === "/signin";
+  // The dock is global, but the landing page, sign in and the 404 page do not get it.
+  const showDock = !isLanding && !isFullBleed && routeId !== "/$";
 
   return (
     <QueryClientProvider client={queryClient}>
       <StoreProvider>
-        {isStandalone ? (
+        {isLanding ? (
           <Outlet />
         ) : (
           <div className="min-h-screen">
             <TopBar />
-            <main className="mx-auto w-full max-w-6xl px-4 pb-44 pt-6 md:px-8 md:pt-10">
+            {isFullBleed ? (
               <Outlet />
-            </main>
-            <DockNav />
+            ) : (
+              <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 md:px-8 md:pt-10">
+                <Outlet />
+              </main>
+            )}
           </div>
         )}
+        {showDock && <DockNav />}
         <Toaster />
       </StoreProvider>
     </QueryClientProvider>

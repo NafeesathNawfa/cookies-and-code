@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import electronicBoard from "@/assets/electronic-board.jpg";
 import { listings } from "@/lib/placeholder-data";
 import { IconArrow, IconCheck, IconChip, IconLeaf, IconSpark } from "@/components/icons";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,9 +70,15 @@ function Hero() {
           Second Life · Campus Electronics
         </p>
         <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl">
-          Reuse. Build.
-          <br />
-          Make an Impact.
+          <TextType
+            text={["Reuse.", "Build.", "Make an Impact."]}
+            typingSpeed={75}
+            deletingSpeed={30}
+            pauseDuration={1500}
+            initialDelay={400}
+            cursorCharacter="|"
+            cursorClassName="text-primary"
+          />
         </h1>
         <p className="mt-5 max-w-md text-base text-muted-foreground">
           Turn unused electronics into useful projects by discovering what you can build, finding what you're missing, and exchanging components with students around you.
@@ -95,9 +103,11 @@ function Hero() {
       </div>
 
       <div className="relative">
-        <div className="grid aspect-[4/3] place-items-center rounded-xl bg-primary/15">
-          <IconChip />
-        </div>
+        <img
+          src={electronicBoard}
+          alt="A used electronic circuit board ready for a second life"
+          className="aspect-[4/3] w-full rounded-xl border border-border object-cover"
+        />
         <div className="absolute -top-3 right-3 flex items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-sm">
           <span className="grid h-9 w-9 place-items-center rounded-md bg-primary/15 text-primary"><IconChip /></span>
           <div className="text-xs">
@@ -359,9 +369,6 @@ function FinalCta() {
           <h2 className="max-w-md text-3xl font-bold leading-tight tracking-tight md:text-4xl">
             Give your next component a second life.
           </h2>
-          <p className="mt-3 max-w-md text-sm text-secondary">
-            Open the demo as Janani, a third-year ECE student with a drawer full of parts and a parking project one component away.
-          </p>
         </div>
         <div className="flex items-center gap-5">
           <Link to="/signin" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-secondary px-5 text-sm font-semibold text-foreground transition hover:opacity-90">
